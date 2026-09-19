@@ -1,0 +1,122 @@
+[gd_scene format=3 uid="uid://duq40fca2uop8"]
+
+[ext_resource type="Texture2D" uid="uid://d2uw3nx5kyekf" path="res://assets/player/Atlas_Player.png" id="1_agfs1"]
+[ext_resource type="Script" uid="uid://dsnw1daj5mpxh" path="res://scenes/character.gd" id="1_rkhd4"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_t5pao"]
+size = Vector2(13, 18)
+
+[sub_resource type="Animation" id="Animation_rkhd4"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Sprite2D:frame")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [4]
+}
+
+[sub_resource type="Animation" id="Animation_lrhn5"]
+resource_name = "idle_black"
+length = 0.39999999999999997
+loop_mode = 1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Sprite2D:frame")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.1, 0.2, 0.3),
+"transitions": PackedFloat32Array(1, 1, 1, 1),
+"update": 1,
+"values": [8, 9, 10, 11]
+}
+
+[sub_resource type="Animation" id="Animation_my7n2"]
+resource_name = "idle_black_side"
+length = 0.39999999999999997
+loop_mode = 1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Sprite2D:frame")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.1, 0.2, 0.3),
+"transitions": PackedFloat32Array(1, 1, 1, 1),
+"update": 1,
+"values": [12, 13, 14, 15]
+}
+
+[sub_resource type="Animation" id="Animation_dp8ca"]
+resource_name = "idle_front"
+length = 0.39999999999999997
+loop_mode = 1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Sprite2D:frame")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.1, 0.2, 0.3),
+"transitions": PackedFloat32Array(1, 1, 1, 1),
+"update": 1,
+"values": [0, 1, 2, 3]
+}
+
+[sub_resource type="Animation" id="Animation_0lw5n"]
+resource_name = "idle_front_side"
+length = 0.39999999999999997
+loop_mode = 1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Sprite2D:frame")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.1, 0.2, 0.3),
+"transitions": PackedFloat32Array(1, 1, 1, 1),
+"update": 1,
+"values": [4, 5, 6, 7]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_2cgup"]
+_data = {
+&"RESET": SubResource("Animation_rkhd4"),
+&"idle_black": SubResource("Animation_lrhn5"),
+&"idle_black_side": SubResource("Animation_my7n2"),
+&"idle_front": SubResource("Animation_dp8ca"),
+&"idle_front_side": SubResource("Animation_0lw5n")
+}
+
+[node name="Character" type="CharacterBody2D" unique_id=1154602037]
+script = ExtResource("1_rkhd4")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1798004107]
+position = Vector2(-0.5, 1)
+shape = SubResource("RectangleShape2D_t5pao")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=610879742]
+texture_filter = 1
+texture = ExtResource("1_agfs1")
+hframes = 4
+vframes = 4
+frame = 4
+region_enabled = true
+region_rect = Rect2(10.115231, 22.139027, 75.52304, 104.11821)
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=1053185698]
+libraries/ = SubResource("AnimationLibrary_2cgup")
+speed_scale = 0.6
+
+[node name="Camera2D" type="Camera2D" parent="." unique_id=845259748]
+zoom = Vector2(3.5, 3.5)
