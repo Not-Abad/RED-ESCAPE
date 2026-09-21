@@ -516,4 +516,3 @@ libraries/ = SubResource("AnimationLibrary_2cgup")
 speed_scale = 0.6
 
 [node name="Camera2D" type="Camera2D" parent="." unique_id=845259748]
-scale = Vector2(1e-05, 1e-05)
