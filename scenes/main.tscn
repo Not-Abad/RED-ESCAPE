@@ -8,9 +8,11 @@
 [sub_resource type="CircleShape2D" id="CircleShape2D_68sp5"]
 radius = 55.000004
 
+
 [node name="main" type="Node" unique_id=1662238557]
 
 [node name="Word" parent="." unique_id=718726332 instance=ExtResource("1_o5qli")]
+<<<<<<< HEAD
 rotation = -0.0015211189
 
 [node name="Character" parent="." unique_id=1154602037 instance=ExtResource("2_0wfyh")]
@@ -39,3 +41,4 @@ shape = SubResource("CircleShape2D_68sp5")
 debug_color = Color(0.96494764, 0.1380871, 0.3329883, 0.41960785)
 
 [connection signal="body_entered" from="weapon/Area2D" to="weapon" method="_on_area_2d_body_entered"]
+
