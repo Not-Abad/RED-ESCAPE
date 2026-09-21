@@ -1,0 +1,41 @@
+[gd_scene format=3 uid="uid://ogggy5j3iio3"]
+
+[ext_resource type="PackedScene" uid="uid://btr0a1a4roi5e" path="res://scenes/word.tscn" id="1_o5qli"]
+[ext_resource type="PackedScene" uid="uid://duq40fca2uop8" path="res://scenes/character.tscn" id="2_0wfyh"]
+[ext_resource type="Script" uid="uid://dhg06yly1hhka" path="res://scenes/weapon.gd" id="3_jyhfs"]
+[ext_resource type="Texture2D" uid="uid://ckmu55r11n6pr" path="res://scenes/weapon/weapon.png.png" id="3_sugp2"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_68sp5"]
+radius = 55.000004
+
+[node name="main" type="Node" unique_id=1662238557]
+
+[node name="Word" parent="." unique_id=718726332 instance=ExtResource("1_o5qli")]
+rotation = -0.0015211189
+
+[node name="Character" parent="." unique_id=1154602037 instance=ExtResource("2_0wfyh")]
+position = Vector2(371, 320)
+rotation = -0.033794437
+scale = Vector2(3, 3)
+
+[node name="weapon" type="Node2D" parent="." unique_id=1748799740]
+script = ExtResource("3_jyhfs")
+
+[node name="Sprite2D2" type="Sprite2D" parent="weapon" unique_id=302267729]
+texture_filter = 1
+position = Vector2(100, 100)
+rotation = 0.07829261
+scale = Vector2(1.5, 1.5)
+texture = ExtResource("3_sugp2")
+
+[node name="Area2D" type="Area2D" parent="weapon" unique_id=569362236]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="weapon/Area2D" unique_id=742533923]
+position = Vector2(100, 100)
+rotation = -0.022324275
+scale = Vector2(2, 2)
+skew = -0.012217305
+shape = SubResource("CircleShape2D_68sp5")
+debug_color = Color(0.96494764, 0.1380871, 0.3329883, 0.41960785)
+
+[connection signal="body_entered" from="weapon/Area2D" to="weapon" method="_on_area_2d_body_entered"]
