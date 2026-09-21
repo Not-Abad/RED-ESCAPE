@@ -507,6 +507,7 @@ position = Vector2(-1, 0)
 texture = ExtResource("1_agfs1")
 hframes = 4
 vframes = 4
+frame = 4
 region_enabled = true
 region_rect = Rect2(10, 23, 76, 104)
 
@@ -516,4 +517,3 @@ speed_scale = 0.6
 
 [node name="Camera2D" type="Camera2D" parent="." unique_id=845259748]
 scale = Vector2(1e-05, 1e-05)
-zoom = Vector2(3.5, 3.5)
