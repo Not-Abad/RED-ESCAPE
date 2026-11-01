@@ -13,7 +13,7 @@ radius = 55.000004
 [node name="Word" parent="." unique_id=718726332 instance=ExtResource("1_o5qli")]
 
 [node name="Character" parent="." unique_id=1154602037 instance=ExtResource("2_0wfyh")]
-position = Vector2(370.00003, 320.00003)
+position = Vector2(370.00003, 319.00003)
 rotation = -0.033794437
 scale = Vector2(3, 3)
 
