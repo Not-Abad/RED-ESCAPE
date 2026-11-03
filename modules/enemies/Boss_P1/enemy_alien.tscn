@@ -1,6 +1,6 @@
 [gd_scene format=3 uid="uid://bx30ue82qgosn"]
 
-[ext_resource type="Script" uid="uid://bm2t0y863iy1e" path="res://enemy_alien.gd" id="1_vgpsh"]
+[ext_resource type="Script" uid="uid://bm2t0y863iy1e" path="res://modules/enemies/Boss_P1/enemy_alien.gd" id="1_vgpsh"]
 [ext_resource type="Texture2D" uid="uid://d36o1rhp70uhc" path="res://modules/enemies/Boss_P1/alien.png" id="2_jmrwo"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_5ud5j"]
@@ -95,7 +95,7 @@ tracks/6/keys = {
 
 [sub_resource type="Animation" id="Animation_jmrwo"]
 resource_name = "attack_back"
-length = 0.39999999999999997
+length = 0.4
 loop_mode = 1
 tracks/0/type = "value"
 tracks/0/imported = false
@@ -362,7 +362,7 @@ tracks/6/keys = {
 
 [sub_resource type="Animation" id="Animation_nuly2"]
 resource_name = "attack_front_side"
-length = 0.39999999999999997
+length = 0.4
 loop_mode = 1
 tracks/0/type = "value"
 tracks/0/imported = false
@@ -1401,12 +1401,20 @@ _data = {
 &"walk_front_side": SubResource("Animation_lc5hx")
 }
 
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_5ud5j"]
+radius = 34.0
+height = 74.0
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_5ud5j"]
+radius = 61.03278
+
 [node name="Boss_Pulcoro" type="CharacterBody2D" unique_id=423219194]
+position = Vector2(-1, -1)
 script = ExtResource("1_vgpsh")
 metadata/_edit_group_ = true
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1951338129]
-position = Vector2(0, 2.5)
+position = Vector2(0, -98)
 shape = SubResource("RectangleShape2D_5ud5j")
 
 [node name="Sprite2D" type="Sprite2D" parent="." unique_id=1124287641]
@@ -1419,3 +1427,21 @@ region_rect = Rect2(0, 140, 448, 53)
 
 [node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=707154591]
 libraries/ = SubResource("AnimationLibrary_6benn")
+
+[node name="Hurtbox" type="Area2D" parent="." unique_id=661733074]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Hurtbox" unique_id=352445736]
+position = Vector2(0, -98)
+shape = SubResource("CapsuleShape2D_5ud5j")
+
+[node name="AttackRange" type="Area2D" parent="." unique_id=2007773665]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="AttackRange" unique_id=1078013143]
+position = Vector2(0, -100)
+shape = SubResource("CircleShape2D_5ud5j")
+
+[node name="Timer" type="Timer" parent="." unique_id=949879496]
+wait_time = 1.5
+one_shot = true
+
+[connection signal="body_entered" from="AttackRange" to="." method="_on_attack_range_body_entered"]
