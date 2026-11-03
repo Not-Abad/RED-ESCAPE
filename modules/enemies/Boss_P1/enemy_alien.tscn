@@ -1401,13 +1401,17 @@ _data = {
 &"walk_front_side": SubResource("Animation_lc5hx")
 }
 
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_5ud5j"]
+radius = 34.0
+height = 74.0
+
 [node name="Boss_Pulcoro" type="CharacterBody2D" unique_id=423219194]
-position = Vector2(2, 3)
+position = Vector2(1, 0)
 script = ExtResource("1_vgpsh")
 metadata/_edit_group_ = true
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1951338129]
-position = Vector2(0, 2.5)
+position = Vector2(0, -98)
 shape = SubResource("RectangleShape2D_5ud5j")
 
 [node name="Sprite2D" type="Sprite2D" parent="." unique_id=1124287641]
@@ -1420,3 +1424,9 @@ region_rect = Rect2(0, 140, 448, 53)
 
 [node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=707154591]
 libraries/ = SubResource("AnimationLibrary_6benn")
+
+[node name="Hurtbox" type="Area2D" parent="." unique_id=661733074]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Hurtbox" unique_id=352445736]
+position = Vector2(0, -98)
+shape = SubResource("CapsuleShape2D_5ud5j")
