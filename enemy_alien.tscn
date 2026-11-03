@@ -1,7 +1,7 @@
 [gd_scene format=3 uid="uid://cxqmpqihfa78v"]
 
-[ext_resource type="Texture2D" uid="uid://ifuls01fi08m" path="res://alien.png" id="1_ovixt"]
-[ext_resource type="Script" uid="uid://bhi68vucnse3h" path="res://enemy_alien.gd" id="1_vgpsh"]
+[ext_resource type="Texture2D" uid="uid://c3y2qb38fnvqk" path="res://alien.png" id="1_ovixt"]
+[ext_resource type="Script" uid="uid://bm2t0y863iy1e" path="res://enemy_alien.gd" id="1_vgpsh"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_vgpsh"]
 atlas = ExtResource("1_ovixt")
@@ -698,3 +698,4 @@ frame_progress = 0.31857082
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1951338129]
 position = Vector2(1, 0.5)
 shape = SubResource("RectangleShape2D_5ud5j")
+script = ExtResource("1_vgpsh")
