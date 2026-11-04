@@ -85,6 +85,9 @@ func _unhandled_input(event: InputEvent) -> void:
 		recoger_arma()
 
 func recoger_arma() -> void:
+	
+	scale = Vector2(1.0 / 3.0, 1.0 / 3.0)
+	
 	if jugador == null:
 		return
 

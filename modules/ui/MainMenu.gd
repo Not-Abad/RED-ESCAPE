@@ -2,7 +2,7 @@
 extends Control
 
 # ===== RUTAS DE LAS ESCENAS =====
-const GAME_SCENE = "res://scenes/main.tscn"
+const GAME_SCENE = "res://modules/map/bsp/dungeon_builder.tscn"
 const OPTIONS_SCENE = "res://modules/ui/options_menu.tscn"
 
 # ===== RUTAS DE LAS IMAGENES =====
