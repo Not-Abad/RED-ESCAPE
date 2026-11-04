@@ -1,15 +1,10 @@
 extends Node2D
 
-<<<<<<< Updated upstream
-var jugador_cerca: bool = false
-var jugador: CharacterBody2D = null
-=======
 ## Se emite cada vez que una bala de esta arma golpea algo.
 signal dano_infligido(objetivo: Node, cantidad: int)
 
 ## Posición de la mano derecha del personaje, relativa al Character (está escalado x3).
 ## Al apuntar a la izquierda el arma pasa a la mano izquierda (X espejada).
-## Ahí queda agarrada el arma. Subí Y para bajarla, bajá X para pegarla más al cuerpo.
 @export var hand_offset: Vector2 = Vector2(4, 5)
 ## Ajuste extra del arma respecto a la mano (normalmente 0,0).
 @export var grip_offset: Vector2 = Vector2.ZERO
@@ -45,30 +40,28 @@ var _escala_base: Vector2 = Vector2.ONE
 func _ready() -> void:
 	_escala_base = sprite.scale
 
-	# En el suelo, el nodo queda justo donde se ve el dibujo
-	# (en main.tscn el dibujo y la zona de recogida están desplazados del nodo).
+	# En el suelo, el nodo queda justo donde se ve el dibujo.
 	position += sprite.position
 	sprite.position = Vector2.ZERO
-	pickup_area.get_node("CollisionShape2D").position = Vector2.ZERO
+	if pickup_area.has_node("CollisionShape2D"):
+		pickup_area.get_node("CollisionShape2D").position = Vector2.ZERO
 
-	# Se conectan por código (si ya estaban conectadas en el editor, no se repiten)
+	# Conexiones seguras por código
 	if not pickup_area.body_entered.is_connected(_on_area_2d_body_entered):
 		pickup_area.body_entered.connect(_on_area_2d_body_entered)
 	if not pickup_area.body_exited.is_connected(_on_area_2d_body_exited):
 		pickup_area.body_exited.connect(_on_area_2d_body_exited)
+
 	if escena_bala == null and ResourceLoader.exists("res://scenes/bullet.tscn"):
 		escena_bala = load("res://scenes/bullet.tscn")
->>>>>>> Stashed changes
 
 func _on_area_2d_body_entered(body: Node2D) -> void:
+	if equipada:
+		return
 	if body.name == "Character":
 		jugador_cerca = true
-		jugador = body
+		jugador = body as CharacterBody2D
 
-<<<<<<< Updated upstream
-func _process(_delta: float) -> void:
-	if jugador_cerca and Input.is_key_pressed(KEY_E):
-=======
 func _on_area_2d_body_exited(body: Node2D) -> void:
 	if equipada:
 		return
@@ -84,34 +77,24 @@ func _process(delta: float) -> void:
 	if _quiere_disparar() and _enfriamiento <= 0.0:
 		_disparar()
 
-# Recoger con la tecla E: una pulsación = una sola recogida
+# Recoger con la tecla E: evento discreto (evita recogida múltiple continua por frame)
 func _unhandled_input(event: InputEvent) -> void:
 	if equipada or not jugador_cerca:
 		return
 	if event is InputEventKey and event.pressed and not event.echo and event.keycode == KEY_E:
->>>>>>> Stashed changes
 		recoger_arma()
 
 func recoger_arma() -> void:
 	if jugador == null:
 		return
-<<<<<<< Updated upstream
-	
-	get_parent().remove_child(self)
-	jugador.add_child(self)
-	
-	position = Vector2(-2, -6)
-	rotation = 0
-	scale = Vector2(1.0 / 3.0, 1.0 / 3.0)
-=======
 
-	# Si hay dos armas cerca, solo se recoge una por pulsación
+	# Control de frame para no recoger 2 armas al mismo tiempo
 	var frame: int = Engine.get_process_frames()
 	if jugador.has_meta("recogida_frame") and jugador.get_meta("recogida_frame") == frame:
 		return
 	jugador.set_meta("recogida_frame", frame)
 
-	# Si ya llevaba otra arma, la deja en el suelo
+	# Si ya llevaba otra arma equipada, la suelta
 	for otra in get_tree().get_nodes_in_group("arma_equipada"):
 		if otra != self and otra.has_method("soltar"):
 			otra.soltar()
@@ -119,23 +102,19 @@ func recoger_arma() -> void:
 	equipada = true
 	add_to_group("arma_equipada")
 
-	# Ya no hace falta detectar al jugador
 	pickup_area.set_deferred("monitoring", false)
 	pickup_area.set_deferred("monitorable", false)
 
-	# Pasa a ser hija del Character conservando la transformación local
 	reparent(jugador, false)
 	position = hand_offset
 	rotation = 0.0
-	scale = Vector2(1.0 / 3.0, 1.0 / 3.0)  # compensa la escala x3 del Character
+	scale = Vector2(1.0 / 3.0, 1.0 / 3.0) # Compensa la escala del personaje
 
-	# En main.tscn el sprite está puesto en (100, 100) para verse en el suelo.
-	# Ese desplazamiento era lo que la dejaba lejos del cuerpo.
 	sprite.position = grip_offset
 	sprite.rotation = 0.0
 	_alinear_sprite()
 
-# Deja el arma en el suelo, donde estaba la mano, lista para recogerse otra vez
+# Regresa el arma al suelo y reactiva el detector
 func soltar() -> void:
 	if not equipada:
 		return
@@ -151,7 +130,6 @@ func soltar() -> void:
 	rotation = 0.0
 	scale = Vector2.ONE
 
-	# Vuelve a verse como arma en el suelo
 	sprite.position = Vector2.ZERO
 	sprite.offset = Vector2.ZERO
 	sprite.rotation = 0.0
@@ -159,8 +137,6 @@ func soltar() -> void:
 	pickup_area.set_deferred("monitoring", true)
 	pickup_area.set_deferred("monitorable", true)
 
-# Algunas imágenes traen márgenes transparentes, así que el centro de la textura
-# queda lejos del dibujo real. Aquí se coloca el punto de agarre sobre el origen.
 func _alinear_sprite() -> void:
 	var tex: Texture2D = sprite.texture
 	if tex == null:
@@ -168,7 +144,7 @@ func _alinear_sprite() -> void:
 	var img: Image = tex.get_image()
 	if img == null:
 		return
-	var usado: Rect2i = img.get_used_rect()   # zona no transparente
+	var usado: Rect2i = img.get_used_rect()
 	if usado.size == Vector2i.ZERO:
 		return
 	var centro_tex: Vector2 = Vector2(tex.get_size()) / 2.0
@@ -176,7 +152,6 @@ func _alinear_sprite() -> void:
 	sprite.centered = true
 	sprite.offset = centro_tex - agarre
 
-	# Calcula dónde queda la punta del cañón respecto al agarre (para que salga la bala)
 	var fraccion_canon: float = grip_ratio.x if invertir_arma else 1.0 - grip_ratio.x
 	var esc: Vector2 = _escala_base.abs()
 	_punta_local = Vector2(
@@ -187,19 +162,15 @@ func _alinear_sprite() -> void:
 func _apuntar() -> void:
 	var dir: Vector2 = jugador.ultima_direccion_mira
 
-	# Cambia de mano al cruzar al otro lado. La pequeña zona muerta evita que cambie
-	# de mano una y otra vez cuando el mouse está justo encima o debajo del personaje.
+	# Zona muerta (-0.15 a 0.15) para evitar cambio constante de mano al apuntar verticalmente
 	if dir.x < -0.15:
 		_mira_izq = true
 	elif dir.x > 0.15:
 		_mira_izq = false
 	var mira_izq: bool = _mira_izq
 
-	# Gira alrededor de la mano
 	rotation = dir.angle()
 
-	# Espejo horizontal si el dibujo mira al revés, y espejo vertical al apuntar a la
-	# izquierda para que no quede boca abajo.
 	sprite.scale = Vector2(
 		_escala_base.x * (-1.0 if invertir_arma else 1.0),
 		_escala_base.y * (-1.0 if mira_izq else 1.0)
@@ -207,8 +178,7 @@ func _apuntar() -> void:
 	sprite.position = Vector2(grip_offset.x, -grip_offset.y if mira_izq else grip_offset.y)
 	position = Vector2(-hand_offset.x if mira_izq else hand_offset.x, hand_offset.y)
 
-	# Si el personaje se ve de espaldas, el arma se dibuja detrás del cuerpo.
-	# Usa la misma orientación que las animaciones del Character, así coinciden siempre.
+	# Orden de dibujo (delante o detrás del cuerpo) según orientación del sprite
 	var orientacion: String = jugador.ultima_orientacion
 	var detras: bool = orientacion == "back" or orientacion == "back_side"
 	if detras != _detras:
@@ -217,8 +187,6 @@ func _apuntar() -> void:
 		var nuevo_indice: int = cuerpo.get_index() if detras else jugador.get_child_count() - 1
 		jugador.move_child(self, nuevo_indice)
 
-# Acción "shoot" (definida en Proyecto > Configuración del proyecto > Mapa de entrada),
-# click izquierdo del mouse o gatillo derecho del mando
 func _quiere_disparar() -> bool:
 	if InputMap.has_action("shoot") and Input.is_action_pressed("shoot"):
 		return true
@@ -236,13 +204,13 @@ func _disparar() -> void:
 		punta.y = -punta.y
 
 	var bala = escena_bala.instantiate()
-	bala.direccion = Vector2.from_angle(global_rotation)   # sale hacia donde apunta el cañón
-	bala.dano = dano
-	bala.impacto.connect(_on_bala_impacto)
-	get_tree().current_scene.add_child(bala)               # en la escena, para que no siga al jugador
+	bala.direccion = Vector2.from_angle(global_rotation)
+	if "dano" in bala:
+		bala.dano = dano
+	if bala.has_signal("impacto"):
+		bala.impacto.connect(_on_bala_impacto)
+	get_tree().current_scene.add_child(bala)
 	bala.global_position = to_global(punta)
 
-# Cuando una bala golpea algo, el arma lo comunica con su propia señal
-func _on_bala_impacto(cuerpo: Node2D, cantidad: int) -> void:
+func _on_bala_impacto(cuerpo: Node, cantidad: int) -> void:
 	dano_infligido.emit(cuerpo, cantidad)
->>>>>>> Stashed changes

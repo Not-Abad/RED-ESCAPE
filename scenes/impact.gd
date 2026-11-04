@@ -7,9 +7,9 @@ extends Node2D
 ## Hasta dónde llegan las chispas (en píxeles).
 @export var alcance: float = 35.0
 ## Duración del efecto en segundos.
-@export var duracion: float = 1.0
+@export var duracion: float = 0.35
 
-# Dirección de la bala que chocó (las chispas salen hacia el lado contrario).
+## Dirección de la bala que chocó (las chispas salen hacia el lado contrario).
 var direccion: Vector2 = Vector2.RIGHT
 
 var _t: float = 0.0   # progreso del efecto, de 0 a 1
