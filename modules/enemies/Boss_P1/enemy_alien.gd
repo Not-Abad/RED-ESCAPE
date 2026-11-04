@@ -7,60 +7,102 @@ var is_attacking = false
 
 @onready var sprite = $Sprite2D
 @onready var animation_player = $AnimationPlayer
-@onready var attack_cooldown = $Timer
+@onready var attack_timer = $Timer # Este timer controla tanto el cooldown como la duración del golpe
 
 
 func _ready():
 	player = get_tree().get_first_node_in_group("player")
+	if player == null:
+		player = $/root/main/Character
 
 
-func _physics_process(_delta):
-	# Si está atacando o no hay jugador, detenemos el movimiento
-	if is_attacking or player == null:
+func _physics_process(delta):
+	if player == null:
 		velocity = Vector2.ZERO
 		move_and_slide()
 		return
 
-	var direction = global_position.direction_to(player.global_position)
+	# Si está atacando, congelamos movimiento y revisamos si el timer de ataque terminó
+	if is_attacking:
+		velocity = Vector2.ZERO
+		if attack_timer.is_stopped():
+			is_attacking = false # Terminó el ataque, vuelve a la normalidad
+		move_and_slide()
+		return
 
+	var distance = global_position.distance_to(player.global_position)
+
+	# Si alcanza al jugador, atacamos
+	if distance < 38.0:
+		velocity = Vector2.ZERO
+		
+		if attack_timer.is_stopped():
+			trigger_attack()
+		else:
+			if animation_player.current_animation != "idle_front":
+				animation_player.play("idle_front")
+				
+		move_and_slide()
+		return
+
+	# Persecución normal
+	var direction = global_position.direction_to(player.global_position)
 	velocity = direction * speed
 
-	if direction.x < 0:
-		sprite.flip_h = true
+	var anim = "walk_front"
+	
+	if abs(direction.y) > abs(direction.x):
+		if direction.y < 0:
+			anim = "walk_back"
+		else:
+			anim = "walk_front"
 	else:
-		sprite.flip_h = false
+		if direction.x < 0:
+			sprite.flip_h = true
+			anim = "walk_front_side"
+		else:
+			sprite.flip_h = false
+			anim = "walk_front_side"
 
-	if animation_player.current_animation != "walk":
-		animation_player.play("walk")
+	if animation_player.current_animation != anim:
+		animation_player.play(anim)
 
 	move_and_slide()
 
 
-# Señal cuando el jugador entra al rango de ataque
 func _on_attack_range_body_entered(body: Node2D) -> void:
-	if body.is_in_group("player"):
-		# Si el temporizador de cooldown ha terminado, iniciamos el ataque
-		if attack_cooldown.is_stopped():
-			start_attack()
+	pass
 
 
-# Señal cuando el jugador sale del rango de ataque
 func _on_attack_range_body_exited(_body: Node2D) -> void:
 	pass
 
 
-# Lógica principal del ataque y pausa de movimiento
-func start_attack():
+func trigger_attack():
 	is_attacking = true
-	velocity = Vector2.ZERO # Congelamos al enemigo para que no se mueva mientras ataca
+	velocity = Vector2.ZERO
 	
-	# Reproducir la animación de ataque si existe en el AnimationPlayer
-	if animation_player.has_animation("attack"):
-		animation_player.play("attack")
-		await animation_player.animation_finished
+	# Seleccionar la animación de ataque direccional
+	var attack_anim = "attack_front"
+	if player != null:
+		var attack_dir = global_position.direction_to(player.global_position)
+		if abs(attack_dir.y) > abs(attack_dir.x):
+			if attack_dir.y < 0:
+				attack_anim = "attack_back"
+			else:
+				attack_anim = "_attack_front"
+		else:
+			if attack_dir.x < 0:
+				sprite.flip_h = true
+				attack_anim = "_attack_front_side"
+			else:
+				sprite.flip_h = false
+				attack_anim = "_attack_front_side"
+
+	if animation_player.has_animation(attack_anim):
+		animation_player.play(attack_anim)
 	else:
-		# Si aún no está creada la animación, simulamos una pequeña pausa de medio segundo
-		await get_tree().create_timer(0.5).timeout
-		
-	is_attacking = false
-	attack_cooldown.start() # Activamos el cooldown para regular el siguiente ataque
+		animation_player.play("attack_front") # Respaldo por si falta alguna
+	
+	# Iniciamos el timer con la duración exacta que debe durar el golpe (ej. 0.6 segundos)
+	attack_timer.start(0.6)

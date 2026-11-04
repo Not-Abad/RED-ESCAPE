@@ -5,6 +5,7 @@
 [ext_resource type="Script" uid="uid://dhg06yly1hhka" path="res://scenes/weapon.gd" id="3_jyhfs"]
 [ext_resource type="Texture2D" uid="uid://ckmu55r11n6pr" path="res://scenes/weapon/weapon.png.png" id="3_sugp2"]
 [ext_resource type="PackedScene" uid="uid://bwtqyo3sc4tat" path="res://modules/ui/pause_menu.tscn" id="3_tbgi4"]
+[ext_resource type="PackedScene" uid="uid://bx30ue82qgosn" path="res://modules/enemies/Boss_P1/enemy_alien.tscn" id="6_tefeu"]
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_68sp5"]
 radius = 55.000004
@@ -12,6 +13,7 @@ radius = 55.000004
 [node name="main" type="Node" unique_id=1662238557]
 
 [node name="Word" parent="." unique_id=718726332 instance=ExtResource("1_o5qli")]
+position = Vector2(3, 0)
 
 [node name="Character" parent="." unique_id=1154602037 instance=ExtResource("2_0wfyh")]
 position = Vector2(371, 320)
@@ -39,5 +41,9 @@ scale = Vector2(2, 2)
 skew = -0.012217305
 shape = SubResource("CircleShape2D_68sp5")
 debug_color = Color(0.96494764, 0.1380871, 0.3329883, 0.41960785)
+
+[node name="Boss_Pulcoro" parent="." unique_id=423219194 instance=ExtResource("6_tefeu")]
+position = Vector2(471, 320)
+scale = Vector2(2.2, 2.2)
 
 [connection signal="body_entered" from="weapon/Area2D" to="weapon" method="_on_area_2d_body_entered"]

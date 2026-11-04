@@ -4,7 +4,7 @@
 [ext_resource type="Texture2D" uid="uid://d36o1rhp70uhc" path="res://modules/enemies/Boss_P1/alien.png" id="2_jmrwo"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_5ud5j"]
-size = Vector2(58, 39)
+size = Vector2(66, 60)
 
 [sub_resource type="Animation" id="Animation_pw4ac"]
 length = 0.001
@@ -118,7 +118,7 @@ tracks/1/loop_wrap = true
 tracks/1/keys = {
 "times": PackedFloat32Array(0, 0.29999998),
 "transitions": PackedFloat32Array(1, 1),
-"update": 0,
+"update": 1,
 "values": [Rect2(4, 3493, 890, 66), Rect2(4, 3493, 890, 66)]
 }
 tracks/2/type = "value"
@@ -207,7 +207,7 @@ tracks/1/loop_wrap = true
 tracks/1/keys = {
 "times": PackedFloat32Array(0, 0.29999995),
 "transitions": PackedFloat32Array(1, 1),
-"update": 0,
+"update": 1,
 "values": [Rect2(4, 3493, 890, 66), Rect2(4, 3493, 890, 66)]
 }
 tracks/2/type = "value"
@@ -296,7 +296,7 @@ tracks/1/loop_wrap = true
 tracks/1/keys = {
 "times": PackedFloat32Array(0, 0.3),
 "transitions": PackedFloat32Array(1, 1),
-"update": 0,
+"update": 1,
 "values": [Rect2(4, 3751, 890, 66), Rect2(4, 3751, 890, 66)]
 }
 tracks/2/type = "value"
@@ -385,7 +385,7 @@ tracks/1/loop_wrap = true
 tracks/1/keys = {
 "times": PackedFloat32Array(0, 0.35),
 "transitions": PackedFloat32Array(1, 1),
-"update": 0,
+"update": 1,
 "values": [Rect2(4, 3880, 890, 66), Rect2(4, 3880, 890, 66)]
 }
 tracks/2/type = "value"
@@ -1409,7 +1409,7 @@ height = 74.0
 radius = 61.03278
 
 [node name="Boss_Pulcoro" type="CharacterBody2D" unique_id=423219194]
-position = Vector2(-1, -1)
+position = Vector2(1, -7)
 script = ExtResource("1_vgpsh")
 metadata/_edit_group_ = true
 
