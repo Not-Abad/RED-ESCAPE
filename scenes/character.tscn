@@ -4,7 +4,7 @@
 [ext_resource type="Script" uid="uid://dsnw1daj5mpxh" path="res://scenes/character.gd" id="1_rkhd4"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_t5pao"]
-size = Vector2(11.214287, 16)
+size = Vector2(14.178573, 19.047623)
 
 [sub_resource type="Animation" id="Animation_rkhd4"]
 length = 0.001
@@ -710,6 +710,7 @@ _data = {
 script = ExtResource("1_rkhd4")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1798004107]
+position = Vector2(-1.55625, 0)
 scale = Vector2(1.05, 1.05)
 shape = SubResource("RectangleShape2D_t5pao")
 
