@@ -1,0 +1,25 @@
+[gd_scene format=3 uid="uid://cgnqrfy4nr1co"]
+
+[ext_resource type="Texture2D" uid="uid://c8u212tuo8eax" path="res://assets/piezas/ship_piece_1.png" id="1_kx8sk"]
+[ext_resource type="Script" uid="uid://i28he4k7weve" path="res://scenes/ship_piece.gd" id="1_tucws"]
+[ext_resource type="Texture2D" uid="uid://c6wygy3mqko6k" path="res://assets/piezas/ship_piece_2.png" id="3_138k0"]
+[ext_resource type="Texture2D" uid="uid://bmbi5165f7w3w" path="res://assets/piezas/ship_piece_4.png" id="4_bxl1n"]
+[ext_resource type="Texture2D" uid="uid://dx84yt85kg0ij" path="res://assets/piezas/ship_piece_5.png" id="5_wg66k"]
+[ext_resource type="Texture2D" uid="uid://do6twds34vjyq" path="res://assets/piezas/ship_piece_6.png" id="6_kqucu"]
+[ext_resource type="Texture2D" uid="uid://coxlqfgfdbdrt" path="res://assets/piezas/ship_piece_3.png" id="7_ydox1"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_piece"]
+radius = 28.0
+
+[node name="ShipPiece" type="Area2D" unique_id=2132395610]
+collision_layer = 16
+script = ExtResource("1_tucws")
+piece_textures = Array[Texture2D]([ExtResource("1_kx8sk"), ExtResource("3_138k0"), ExtResource("4_bxl1n"), ExtResource("5_wg66k"), ExtResource("6_kqucu"), ExtResource("7_ydox1")])
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=8911630]
+texture_filter = 1
+scale = Vector2(0.75, 0.75)
+texture = ExtResource("1_kx8sk")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=623069503]
+shape = SubResource("CircleShape2D_piece")
