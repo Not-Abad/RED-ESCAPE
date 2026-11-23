@@ -1,20 +1,13 @@
 # ship_piece.gd
-# Pieza recolectable de la nave. Al tocarla el jugador (grupo "player"):
-#   1. activa has_ship_piece = true en el jugador,
-#   2. emite la señal piece_collected,
-#   3. se elimina de la escena (queue_free).
 class_name ShipPiece
 extends Area2D
 
-## Se emite una sola vez, justo antes de que la pieza se elimine.
 signal piece_collected
 
-## Sprites posibles (hay 6 piezas distintas). Cada instancia usa uno.
 @export var piece_textures: Array[Texture2D] = []
-## Índice del sprite a usar. -1 = elegir uno al azar.
 @export var variant_index: int = -1
 
-@onready var sprite: Sprite2D = $Sprite2D
+@onready var sprite: Sprite2D = get_node_or_null("Sprite2D") as Sprite2D
 
 var _collected: bool = false
 
@@ -24,14 +17,24 @@ func _ready() -> void:
 		body_entered.connect(_on_body_entered)
 	_apply_variant()
 
-## Cambia el sprite de la pieza (índice dentro de piece_textures).
+func _physics_process(_delta: float) -> void:
+	if _collected:
+		return
+	for body in get_overlapping_bodies():
+		if body.is_in_group("player"):
+			_collect(body)
+			return
+
 func set_variant(index: int) -> void:
 	variant_index = index
 	_apply_variant()
 
 func _apply_variant() -> void:
+	if sprite == null:
+		sprite = get_node_or_null("Sprite2D") as Sprite2D
 	if sprite == null or piece_textures.is_empty():
 		return
+
 	var idx: int = variant_index
 	if idx < 0 or idx >= piece_textures.size():
 		idx = randi() % piece_textures.size()
@@ -41,16 +44,22 @@ func _apply_variant() -> void:
 func _on_body_entered(body: Node2D) -> void:
 	if _collected or not body.is_in_group("player"):
 		return
+	_collect(body)
+
+func _collect(player: Node2D) -> void:
+	if _collected:
+		return
 	_collected = true
 
-	# Estado en el jugador (si character.gd ya declara has_ship_piece se usa la variable;
-	# si no, se guarda como metadato para no romper nada).
-	if "has_ship_piece" in body:
-		body.has_ship_piece = true
+	# Notificar a Character para que guarde has_ship_piece y emita su señal
+	if player.has_method("recoger_pieza"):
+		player.recoger_pieza()
+	elif "has_ship_piece" in player:
+		player.has_ship_piece = true
 	else:
-		body.set_meta("has_ship_piece", true)
+		player.set_meta("has_ship_piece", true)
 
-	# Se apaga el detector para que no se dispare dos veces antes de liberarse.
+	remove_from_group("ship_piece")
 	set_deferred("monitoring", false)
 	set_deferred("monitorable", false)
 

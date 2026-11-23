@@ -1,0 +1,6 @@
+[gd_scene format=3 uid="uid://bjs8i0veg5lv5"]
+
+[ext_resource type="Script" uid="uid://vmsu226jn7vx" path="res://modules/ui/end_screen.gd" id="1_xhse5"]
+
+[node name="death_screen" type="CanvasLayer" unique_id=203157381]
+script = ExtResource("1_xhse5")

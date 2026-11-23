@@ -1,6 +1,6 @@
 # ammo_pickup.gd
 # Cargador recolectable. Al tocarlo el jugador (grupo "player") recupera munición,
-# se emite ammo_collected y el cargador se elimina (queue_free()).
+# marca la recogida para la condición de victoria, emite ammo_collected y se elimina.
 class_name AmmoPickup
 extends Area2D
 
@@ -43,6 +43,12 @@ func _try_collect(player: Node2D) -> bool:
 
 	_collected = true
 	player.add_ammo(ammo_amount)
+
+	# Registrar recogida en el jugador para habilitar la victoria al volver al spawn
+	if player.has_method("recoger_ammo"):
+		player.recoger_ammo()
+	elif "has_ammo_pickup" in player:
+		player.has_ammo_pickup = true
 
 	set_deferred("monitoring", false)
 	set_deferred("monitorable", false)
