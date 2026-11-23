@@ -1,8 +1,8 @@
-
 extends Area2D
 
 @export var speed: float = 250.0
 @export var max_distance: float = 800.0
+@export var dano: int = 10
 
 const SCRIPT_IMPACTO = preload("res://scenes/impact.gd")
 
@@ -37,6 +37,7 @@ func _on_area_entered(area: Area2D) -> void:
 		return
 
 	if area.is_in_group("player") or area.is_in_group("player_hurtbox"):
+		_aplicar_dano_a(area)
 		crear_chispas()
 		ya_impacto = true
 		queue_free()
@@ -46,9 +47,19 @@ func _on_body_entered(body: Node2D) -> void:
 	if ya_impacto:
 		return
 
+	if body.is_in_group("player") or body.has_method("recibir_dano"):
+		_aplicar_dano_a(body)
+
 	crear_chispas()
 	ya_impacto = true
 	queue_free()
+
+
+func _aplicar_dano_a(objetivo: Node) -> void:
+	if objetivo.has_method("recibir_dano"):
+		objetivo.recibir_dano(dano)
+	elif objetivo.get_parent() and objetivo.get_parent().has_method("recibir_dano"):
+		objetivo.get_parent().recibir_dano(dano)
 
 
 func crear_chispas() -> void:
