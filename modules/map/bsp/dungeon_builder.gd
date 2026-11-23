@@ -1,6 +1,8 @@
 # dungeon_builder.gd
 extends Node2D
 
+@export var ammo_spawner: AmmoSpawner
+@export var ship_piece_spawner: ShipPieceSpawner
 @export var tilemap_layer: TileMapLayer
 @export var bsp_generator: Node
 
@@ -9,14 +11,18 @@ extends Node2D
 @export var player_scene: PackedScene = preload("res://scenes/character.tscn")
 @export var weapon_scene: PackedScene
 
+@export_group("Interfaz Fin de Partida")
+@export var victory_screen_scene: PackedScene
+@export var death_screen_scene: PackedScene
+
 @export_group("Enemigos")
 ## Escenas de enemigos que podrán aparecer (se elegirá una al azar por cada spawn)
 @export var enemy_scenes: Array[PackedScene] = [
 	preload("res://modules/enemies/enemies_plantong/enemies_plantong.tscn")
 	##,preload("res://modules/enemies/Boss_P1/enemy_alien.tscn")
 ]
-@export var min_enemies_per_room: int = 5
-@export var max_enemies_per_room: int = 8
+@export var min_enemies_per_room: int = 3
+@export var max_enemies_per_room: int = 5
 ## Si está activo, la sala de Spawn del jugador no generará enemigos
 @export var ignore_spawn_room: bool = true
 
@@ -67,6 +73,10 @@ var current_player: CharacterBody2D
 var active_room_triggers: Array[Area2D] = []
 var _all_floor_cells: Dictionary = {}
 var _room_encounters: Dictionary = {} ## Vector2i (bounds.position) -> { "alive": int, "doors": Array[Dictionary] }
+var spawn_victory_trigger: Area2D
+var victory_screen_instance: VictoryScreen
+var death_screen_instance: DeathScreen
+var partida_terminada: bool = false
 
 func _ready() -> void:
 	if not tilemap_layer:
@@ -83,6 +93,8 @@ func _ready() -> void:
 	if not tilemap_layer:
 		push_error("DungeonBuilder: Debes asignar un nodo 'TileMapLayer' en el Inspector.")
 		return
+
+	_setup_end_screens()
 
 	# 1. Pre-instanciar SpawnRoom para leer sus dimensiones y comprobar si tiene tiles propios
 	var preloaded_spawn: Node2D = null
@@ -102,7 +114,10 @@ func _ready() -> void:
 		if dungeon_info:
 			render_dungeon(dungeon_info, has_custom_spawn_tiles)
 			setup_spawn_room(dungeon_info, preloaded_spawn, has_custom_spawn_tiles)
+			_spawn_ship_piece(dungeon_info)
+			_spawn_ammo(dungeon_info)
 			_setup_room_triggers(dungeon_info)
+			_setup_spawn_victory_trigger(dungeon_info)
 	elif is_instance_valid(preloaded_spawn):
 		preloaded_spawn.queue_free()
 
@@ -171,7 +186,7 @@ func render_dungeon(info: RefCounted, has_custom_spawn_tiles: bool = false) -> v
 			for pos in room.obstacle_positions:
 				tilemap_layer.set_cell(pos, source_id, pillar_tile)
 
-## Instancia SpawnRoom.tscn en la sala SPAWN y posiciona al jugador sobre SpawnPoint
+## Instancia SpawnRoom.tscn en la sala SPAWN, posiciona al jugador y conecta señales de partida
 func setup_spawn_room(info: RefCounted, preloaded_spawn: Node2D = null, has_custom_spawn_tiles: bool = false) -> void:
 	if info.rooms.is_empty():
 		if is_instance_valid(preloaded_spawn):
@@ -216,7 +231,7 @@ func setup_spawn_room(info: RefCounted, preloaded_spawn: Node2D = null, has_cust
 		if has_custom_spawn_tiles and spawn_instance.has_method("get_spawn_global_position"):
 			spawn_global_pos = spawn_instance.get_spawn_global_position()
 
-	# Instanciar al jugador
+	# Instanciar al jugador y conectar señales de muerte y recolección
 	if player_scene:
 		current_player = player_scene.instantiate() as CharacterBody2D
 		if current_player:
@@ -224,6 +239,11 @@ func setup_spawn_room(info: RefCounted, preloaded_spawn: Node2D = null, has_cust
 			tilemap_layer.add_child(current_player)
 			current_player.global_position = spawn_global_pos
 			current_player.z_index = 10
+
+			if current_player.has_signal("died"):
+				current_player.died.connect(_on_player_died)
+			if current_player.has_signal("piece_collected"):
+				current_player.piece_collected.connect(_on_player_piece_collected)
 
 	# Instanciar el arma inicial 2 baldosas a la derecha del punto de aparición
 	if weapon_scene:
@@ -233,7 +253,10 @@ func setup_spawn_room(info: RefCounted, preloaded_spawn: Node2D = null, has_cust
 			weapon_instance.global_position = spawn_global_pos + Vector2(tile_size.x * 2.0 * tilemap_layer.scale.x, 0.0)
 			weapon_instance.z_index = 10
 
+## Localiza la sala de Spawn del jugador
 func _find_spawn_room(info: RefCounted) -> BSPRoom:
+	if info.rooms.is_empty():
+		return null
 	for room in info.rooms:
 		if "room_type" in room and room.room_type == BSPRoom.RoomType.SPAWN:
 			return room
@@ -245,10 +268,11 @@ func _setup_room_triggers(info: RefCounted) -> void:
 		push_warning("DungeonBuilder: No hay 'enemy_scenes' asignadas para instanciar enemigos.")
 		return
 
-	for room in info.rooms:
-		if ignore_spawn_room and "room_type" in room and room.room_type == BSPRoom.RoomType.SPAWN:
-			continue
+	var spawn_room := _find_spawn_room(info)
 
+	for room in info.rooms:
+		if ignore_spawn_room and (room == spawn_room or ("room_type" in room and room.room_type == BSPRoom.RoomType.SPAWN)):
+			continue
 		if room.floor_positions.is_empty():
 			continue
 
@@ -390,6 +414,10 @@ func _clear_room_triggers() -> void:
 			area.queue_free()
 	active_room_triggers.clear()
 
+	if is_instance_valid(spawn_victory_trigger):
+		spawn_victory_trigger.queue_free()
+	spawn_victory_trigger = null
+
 ## Evalúa la intersección entre salas, pasillos y bordes perimetrales para asignar assets sin crear azulejos flotantes
 func _build_and_render_perimeters(all_floors: Dictionary) -> void:
 	var facades: Dictionary = {}
@@ -482,3 +510,87 @@ func _build_and_render_perimeters(all_floors: Dictionary) -> void:
 	for pos in right_walls.keys():
 		if not facades.has(pos) and not roof_flats.has(pos) and not roof_corners_tr.has(pos) and not south_walls.has(pos):
 			tilemap_layer.set_cell(pos, source_id, wall_right_tile)
+
+func _spawn_ship_piece(info: RefCounted) -> void:
+	if ship_piece_spawner == null or info.rooms.size() < 2:
+		return
+	var spawn_room := _find_spawn_room(info)
+	var candidates: Array = []
+	for room in info.rooms:
+		if room != spawn_room:
+			candidates.append(room)
+	if not candidates.is_empty():
+		ship_piece_spawner.spawn_piece_in_room(candidates.pick_random(), tilemap_layer)
+
+func _spawn_ammo(info: RefCounted) -> void:
+	if ammo_spawner == null:
+		return
+	var spawn_room := _find_spawn_room(info)
+	var skip: Array = [spawn_room] if spawn_room != null else []
+	ammo_spawner.spawn_in_rooms(info.rooms, tilemap_layer, skip)
+
+## Instancia las pantallas de Victoria y Muerte (CanvasLayer)
+func _setup_end_screens() -> void:
+	if victory_screen_scene == null and ResourceLoader.exists("res://modules/ui/victory_screen.tscn"):
+		victory_screen_scene = load("res://modules/ui/victory_screen.tscn")
+	if death_screen_scene == null and ResourceLoader.exists("res://modules/ui/death_screen.tscn"):
+		death_screen_scene = load("res://modules/ui/death_screen.tscn")
+
+	if victory_screen_scene:
+		victory_screen_instance = victory_screen_scene.instantiate() as VictoryScreen
+		if victory_screen_instance:
+			add_child(victory_screen_instance)
+		else:
+			push_warning("DungeonBuilder: 'victory_screen_scene' no tiene script VictoryScreen en un nodo CanvasLayer.")
+
+	if death_screen_scene:
+		death_screen_instance = death_screen_scene.instantiate() as DeathScreen
+		if death_screen_instance:
+			add_child(death_screen_instance)
+		else:
+			push_warning("DungeonBuilder: 'death_screen_scene' no tiene script DeathScreen en un nodo CanvasLayer.")
+
+## Crea el detector de extracción en la sala donde spawneó el jugador
+func _setup_spawn_victory_trigger(info: RefCounted) -> void:
+	var spawn_room := _find_spawn_room(info)
+	if spawn_room == null:
+		return
+
+	spawn_victory_trigger = Area2D.new()
+	spawn_victory_trigger.name = "SpawnVictoryTrigger"
+
+	var shape := CollisionShape2D.new()
+	var rect_shape := RectangleShape2D.new()
+	var tile_size := Vector2(tilemap_layer.tile_set.tile_size) if tilemap_layer.tile_set else Vector2(16, 16)
+	var inner_size := Vector2(spawn_room.bounds.size - Vector2i(2, 2))
+
+	rect_shape.size = inner_size * tile_size
+	shape.shape = rect_shape
+
+	var center_tile := spawn_room.get_center() if spawn_room.has_method("get_center") else (spawn_room.bounds.position + spawn_room.bounds.size / 2)
+	spawn_victory_trigger.position = tilemap_layer.map_to_local(center_tile)
+
+	spawn_victory_trigger.add_child(shape)
+	tilemap_layer.add_child(spawn_victory_trigger)
+	spawn_victory_trigger.body_entered.connect(_on_spawn_room_entered)
+
+func _on_player_piece_collected() -> void:
+	print("Señal recibida en DungeonBuilder: el jugador ya tiene la pieza.")
+
+func _on_spawn_room_entered(body: Node2D) -> void:
+	if partida_terminada or not body.is_in_group("player"):
+		return
+
+	if body.get("has_ship_piece") == true:
+		partida_terminada = true
+		if victory_screen_instance:
+			victory_screen_instance.mostrar()
+	else:
+		print("Regresaste a la sala de Spawn, pero aún no recoges la pieza de la nave.")
+
+func _on_player_died() -> void:
+	if partida_terminada:
+		return
+	partida_terminada = true
+	if death_screen_instance:
+		death_screen_instance.mostrar()

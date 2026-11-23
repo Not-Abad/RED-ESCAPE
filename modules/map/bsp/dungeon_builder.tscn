@@ -4,6 +4,8 @@
 [ext_resource type="PackedScene" uid="uid://dkwicitjkie50" path="res://scenes/weapon.tscn" id="2_1f4eq"]
 [ext_resource type="Script" uid="uid://br0ofdbxoho6d" path="res://modules/map/bsp/bsp_generator.gd" id="2_3mfst"]
 [ext_resource type="Texture2D" uid="uid://bmiqk1shqenvg" path="res://modules/map/assets/Grass.png" id="3_exqc1"]
+[ext_resource type="PackedScene" uid="uid://bx2qei4c4hpqa" path="res://scenes/ship_piece_spawner.tscn" id="5_wv1lf"]
+[ext_resource type="PackedScene" path="res://scenes/ammo_spawner.tscn" id="6_6ka8b"]
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_v4baq"]
 texture = ExtResource("3_exqc1")
@@ -240,8 +242,10 @@ texture = ExtResource("3_exqc1")
 physics_layer_0/collision_layer = 1
 sources/0 = SubResource("TileSetAtlasSource_v4baq")
 
-[node name="DungeonBuilder" type="Node2D" unique_id=71591383]
+[node name="DungeonBuilder" type="Node2D" unique_id=71591383 node_paths=PackedStringArray("ammo_spawner", "ship_piece_spawner")]
 script = ExtResource("1_ffnfw")
+ammo_spawner = NodePath("AmmoSpawner")
+ship_piece_spawner = NodePath("ShipPieceSpawner")
 weapon_scene = ExtResource("2_1f4eq")
 
 [node name="BSPGenerator" type="Node" parent="." unique_id=1500799442]
@@ -252,3 +256,8 @@ metadata/_custom_type_script = "uid://br0ofdbxoho6d"
 [node name="TileMapLayer" type="TileMapLayer" parent="." unique_id=1008533053]
 scale = Vector2(3, 3)
 tile_set = SubResource("TileSet_76lig")
+
+[node name="ShipPieceSpawner" parent="." unique_id=1033241987 instance=ExtResource("5_wv1lf")]
+
+[node name="AmmoSpawner" parent="." unique_id=508710076 instance=ExtResource("6_6ka8b")]
+position = Vector2(-5.8953705, -4.3717203)
