@@ -1,0 +1,11 @@
+[gd_scene format=3 uid="uid://bx2qei4c4hpqa"]
+
+[ext_resource type="Script" uid="uid://c5rpoxf13l6a5" path="res://scenes/ship_piece_spawner.gd" id="1_script"]
+[ext_resource type="PackedScene" uid="uid://cgnqrfy4nr1co" path="res://scenes/ship_piece.tscn" id="2_piece"]
+
+[node name="ShipPieceSpawner" type="Node2D" unique_id=1033241987]
+script = ExtResource("1_script")
+piece_scene = ExtResource("2_piece")
+
+[node name="SpawnMarker" type="Marker2D" parent="." unique_id=1682619934]
+position = Vector2(384, 300)

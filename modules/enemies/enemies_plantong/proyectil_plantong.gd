@@ -4,8 +4,11 @@ extends Area2D
 @export var speed: float = 250.0
 @export var max_distance: float = 800.0
 
+const SCRIPT_IMPACTO = preload("res://scenes/impact.gd")
+
 var direction: Vector2 = Vector2.ZERO
 var start_position: Vector2
+var ya_impacto: bool = false
 
 @onready var animated_sprite: AnimatedSprite2D = $AnimatedSprite2D
 
@@ -15,30 +18,45 @@ func _ready() -> void:
 
 	animated_sprite.play("proyectil")
 
-	# Detectar impactos
 	area_entered.connect(_on_area_entered)
 	body_entered.connect(_on_body_entered)
 
 
 func _physics_process(delta: float) -> void:
+	if ya_impacto:
+		return
 
-	# Mover el proyectil
 	global_position += direction * speed * delta
 
-	# Eliminarlo si supera la distancia máxima
 	if global_position.distance_to(start_position) >= max_distance:
 		queue_free()
 
 
 func _on_area_entered(area: Area2D) -> void:
+	if ya_impacto:
+		return
 
-	# Eliminar al tocar el área de daño del jugador
 	if area.is_in_group("player") or area.is_in_group("player_hurtbox"):
+		crear_chispas()
+		ya_impacto = true
 		queue_free()
 
 
 func _on_body_entered(body: Node2D) -> void:
+	if ya_impacto:
+		return
 
-	# Eliminar al tocar el cuerpo del jugador
-	if body.is_in_group("player"):
-		queue_free()
+	crear_chispas()
+	ya_impacto = true
+	queue_free()
+
+
+func crear_chispas() -> void:
+	var efecto = Node2D.new()
+
+	efecto.set_script(SCRIPT_IMPACTO)
+	efecto.direccion = direction
+	efecto.color = Color(1.0, 0.85, 0.0)
+	efecto.global_position = global_position
+
+	get_tree().current_scene.add_child(efecto)
