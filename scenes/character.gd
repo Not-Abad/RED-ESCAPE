@@ -1,5 +1,7 @@
 extends CharacterBody2D
-
+signal health_changed(current: int, max_value: int)
+signal ammo_changed(current: int, max_value: int)
+signal died
 const SPEED: float = 300.0
 const ROLL_SPEED: float = 520.0
 
@@ -14,15 +16,37 @@ var usando_mando: bool = false
 var is_rolling: bool = false
 var is_invulnerable: bool = false
 var roll_direction: Vector2 = Vector2.DOWN
+# Vida y munición
+@export var max_health: int = 100
+@export var max_ammo: int = 30
+var current_health: int = 0
+var current_ammo: int = 0
+var is_dead: bool = false
+var has_ship_piece: bool = false
 
 func _ready() -> void:
+	current_health = max_health
+	current_ammo = max_ammo
+	health_changed.emit(current_health, max_health)
+	ammo_changed.emit(current_ammo, max_ammo)
+	health_changed.connect(func(c, m): print("Vida: ", c, "/", m))
+	ammo_changed.connect(func(c, m): print("Munición: ", c, "/", m))
 	# Si ya conectaste la señal desde el editor visual, comenta o borra esta línea:
 	if not anim.animation_finished.is_connected(_on_animation_finished):
 		anim.animation_finished.connect(_on_animation_finished)
+	# Conectar el HUD que cuelga de la cámara (así funciona en cualquier escena)
+	var hud := get_node_or_null("Camera2D/HUD")
+	if hud and hud.has_method("conectar_jugador"):
+		hud.conectar_jugador(self)
 
 func _unhandled_input(event: InputEvent) -> void:
 	if event is InputEventMouseMotion or event is InputEventMouseButton:
 		usando_mando = false
+	if event is InputEventKey and event.pressed and not event.echo and event.keycode == KEY_K:
+		recibir_dano(20)
+	# Prueba rápida de recarga (puedes quitarla cuando el arma recargue sola)
+	if event is InputEventKey and event.pressed and not event.echo and event.keycode == KEY_R:
+		recargar()
 
 func _physics_process(_delta: float) -> void:
 	# 1. Bloqueo de físicas mientras rueda
@@ -91,9 +115,13 @@ func _on_animation_finished(anim_name: StringName) -> void:
 		is_invulnerable = false
 
 func recibir_dano(cantidad: int) -> void:
-	if is_invulnerable:
+
+	if is_dead or is_invulnerable:
 		return
-	print("Daño recibido: ", cantidad)
+	current_health = clampi(current_health - cantidad, 0, max_health)
+	health_changed.emit(current_health, max_health)
+	if current_health <= 0:
+		die()
 
 func obtener_direccion_mira() -> Vector2:
 	var stick_aim: Vector2 = Input.get_vector("aim_left", "aim_right", "aim_up", "aim_down", 0.2)
@@ -127,3 +155,42 @@ func gestionar_animaciones(mov_dir: Vector2, aim_dir: Vector2) -> void:
 
 	var estado: String = "walk_" if mov_dir != Vector2.ZERO else "idle_"
 	anim.play(estado + ultima_orientacion)
+	
+func curar(cantidad: int) -> void:
+	if is_dead:
+		return
+	current_health = clampi(current_health + cantidad, 0, max_health)
+	health_changed.emit(current_health, max_health)
+
+func can_shoot() -> bool:
+	return current_ammo > 0 and not is_dead
+
+func use_ammo(cantidad: int = 1) -> void:
+	current_ammo = clampi(current_ammo - cantidad, 0, max_ammo)
+	ammo_changed.emit(current_ammo, max_ammo)
+
+func add_ammo(cantidad: int) -> void:
+	current_ammo = clampi(current_ammo + cantidad, 0, max_ammo)
+	ammo_changed.emit(current_ammo, max_ammo)
+
+func recargar() -> void:
+	if is_dead:
+		return
+	current_ammo = max_ammo
+	ammo_changed.emit(current_ammo, max_ammo)
+
+func die() -> void:
+	if is_dead:
+		return
+	is_dead = true
+	is_rolling = false
+	velocity = Vector2.ZERO
+	set_physics_process(false)  # deja de moverse y de rodar
+	died.emit()
+	print("El jugador murió")
+	if anim.has_animation("death"):
+		anim.play("death")
+	else:
+		var tween: Tween = create_tween().set_parallel(true)
+		tween.tween_property(sprite, "rotation_degrees", 90.0, 0.4)
+		tween.tween_property(sprite, "modulate:a", 0.4, 0.8)

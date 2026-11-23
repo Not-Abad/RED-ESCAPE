@@ -200,6 +200,9 @@ func _disparar() -> void:
 	if escena_bala == null:
 		push_warning("No se encontró la escena de la bala: revisa que bullet.tscn esté en res://scenes/")
 		return
+	if jugador == null or not jugador.can_shoot():
+		return
+	jugador.use_ammo()	
 	_enfriamiento = cadencia
 
 	var punta: Vector2 = _punta_local + punta_ajuste

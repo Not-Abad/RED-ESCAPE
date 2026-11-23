@@ -1,5 +1,6 @@
 [gd_scene format=3 uid="uid://ogggy5j3iio3"]
 
+[ext_resource type="Script" uid="uid://1moi2txysjth" path="res://scenes/main.gd" id="1_85g3d"]
 [ext_resource type="PackedScene" uid="uid://btr0a1a4roi5e" path="res://scenes/word.tscn" id="1_o5qli"]
 [ext_resource type="PackedScene" uid="uid://duq40fca2uop8" path="res://scenes/character.tscn" id="2_0wfyh"]
 [ext_resource type="Script" uid="uid://dtoqojfhl5lh1" path="res://scenes/weapon.gd" id="3_jyhfs"]
@@ -7,11 +8,13 @@
 [ext_resource type="PackedScene" uid="uid://bwtqyo3sc4tat" path="res://modules/ui/pause_menu.tscn" id="3_tbgi4"]
 [ext_resource type="Texture2D" uid="uid://bq2e7yfb2p58e" path="res://scenes/weapon/arma_smg_40x16.png" id="5_tbgi4"]
 [ext_resource type="PackedScene" uid="uid://bx30ue82qgosn" path="res://modules/enemies/Boss_P1/enemy_alien.tscn" id="6_tefeu"]
+[ext_resource type="PackedScene" uid="uid://bghre1lgpfvxb" path="res://scenes/hud.tscn" id="9_choun"]
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_68sp5"]
 radius = 55.000004
 
 [node name="main" type="Node" unique_id=1662238557]
+script = ExtResource("1_85g3d")
 
 [node name="Word" parent="." unique_id=718726332 instance=ExtResource("1_o5qli")]
 position = Vector2(3, 0)
@@ -67,6 +70,8 @@ debug_color = Color(0.96494764, 0.1380871, 0.3329883, 0.41960785)
 [node name="Boss_Pulcoro" parent="." unique_id=423219194 instance=ExtResource("6_tefeu")]
 position = Vector2(471, 320)
 scale = Vector2(2.2, 2.2)
+
+[node name="HUD" parent="." unique_id=571870826 instance=ExtResource("9_choun")]
 
 [connection signal="body_entered" from="weapon/Area2D" to="weapon" method="_on_area_2d_body_entered"]
 [connection signal="body_entered" from="smg/Area2D" to="smg" method="_on_area_2d_body_entered"]
