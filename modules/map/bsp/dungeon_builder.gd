@@ -1,6 +1,8 @@
 # dungeon_builder.gd
 extends Node2D
 
+@export var ammo_spawner: AmmoSpawner
+@export var ship_piece_spawner: ShipPieceSpawner
 @export var tilemap_layer: TileMapLayer
 @export var bsp_generator: Node
 
@@ -84,7 +86,9 @@ func _ready() -> void:
 			render_dungeon(dungeon_info)
 			spawn_player_in_last_room(dungeon_info)
 			spawn_weapon_in_last_room(dungeon_info)
+			_spawn_ship_piece(dungeon_info)
 			_setup_room_triggers(dungeon_info)
+			_spawn_ammo(dungeon_info)
 
 func render_dungeon(info: RefCounted) -> void:
 	if not tilemap_layer:
@@ -391,3 +395,13 @@ func spawn_weapon_in_last_room(info: RefCounted) -> void:
 	weapon_instance.z_index = 10  # Dibuja el arma por encima de las baldosas de suelo
 
 	print("✅ Arma aparecida en posición: ", weapon_instance.position)
+func _spawn_ship_piece(info: RefCounted) -> void:
+	if ship_piece_spawner == null or info.rooms.size() < 2:
+		return
+	var candidates: Array = info.rooms.slice(0, info.rooms.size() - 1)
+	ship_piece_spawner.spawn_piece_in_room(candidates.pick_random(), tilemap_layer)
+
+func _spawn_ammo(info: RefCounted) -> void:
+	if ammo_spawner == null:
+		return
+	ammo_spawner.spawn_in_rooms(info.rooms, tilemap_layer)
