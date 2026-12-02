@@ -1,5 +1,7 @@
-
 extends CharacterBody2D
+## Controlador del enemigo Plantong.
+## Delega la toma de decisiones tácticas (estados, flanqueo, separación y A*)
+## a EnemyBrain + HordeManager, manteniendo intactas sus animaciones y disparos.
 
 # ==========================================
 # CONFIGURACIÓN
@@ -28,7 +30,10 @@ var is_attacking: bool = false
 var is_taking_damage: bool = false
 var is_dead: bool = false
 
-# Alternancia de tentáculos
+# Cerebro multiagente (FSM + Steering Behaviors + navegación A*)
+var brain: EnemyBrain = null
+
+# Alternancia de tentáculos al disparar
 var disparar_izquierdo: bool = true
 var disparo_realizado: bool = false
 
@@ -51,7 +56,7 @@ var disparo_realizado: bool = false
 # ==========================================
 
 const PROYECTIL_ESCENA = preload(
-    "res://modules/enemies/enemies_plantong/proyectil_plantong.tscn"
+	"res://modules/enemies/enemies_plantong/proyectil_plantong.tscn"
 )
 
 
@@ -61,6 +66,9 @@ const PROYECTIL_ESCENA = preload(
 
 func _ready() -> void:
 	player = get_tree().get_first_node_in_group("player") as Node2D
+
+	# Crea el cerebro y registra este enemigo en HordeManager
+	brain = EnemyBrain.new(self)
 
 	attack_range.body_entered.connect(_on_attack_range_body_entered)
 	attack_range.body_exited.connect(_on_attack_range_body_exited)
@@ -80,8 +88,7 @@ func _ready() -> void:
 # MOVIMIENTO Y PERSECUCIÓN
 # ==========================================
 
-func _physics_process(_delta: float) -> void:
-
+func _physics_process(delta: float) -> void:
 	if is_dead or is_attacking or is_taking_damage:
 		velocity = Vector2.ZERO
 		move_and_slide()
@@ -96,23 +103,22 @@ func _physics_process(_delta: float) -> void:
 		move_and_slide()
 		return
 
-	if player_in_range:
+	# Ataca solo si está en rango, sin cooldown y HordeManager le concede turno
+	if player_in_range and attack_cooldown.is_stopped() and brain.request_attack():
 		velocity = Vector2.ZERO
 		iniciar_ataque()
 		move_and_slide()
 		return
 
-	var direction: Vector2 = global_position.direction_to(player.global_position)
+	# Calcula velocidad según estado (IDLE / CHASE), flanqueo, separación y A*
+	velocity = brain.update(delta)
 
-	velocity = direction * speed
-
-	if abs(direction.x) > 0.01:
-		if direction.x < 0:
-			animated_sprite.play("left_walk")
-		else:
-			animated_sprite.play("right_walk")
-	else:
+	if velocity.is_zero_approx():
 		animated_sprite.play("idle")
+	elif velocity.x < 0.0:
+		animated_sprite.play("left_walk")
+	else:
+		animated_sprite.play("right_walk")
 
 	move_and_slide()
 
@@ -138,7 +144,6 @@ func _on_attack_range_body_exited(body: Node2D) -> void:
 # ==========================================
 
 func iniciar_ataque() -> void:
-
 	if is_dead or is_attacking or is_taking_damage:
 		return
 
@@ -148,9 +153,12 @@ func iniciar_ataque() -> void:
 	if not attack_cooldown.is_stopped():
 		return
 
+	# Verifica disponibilidad de turno en la horda antes de iniciar animación
+	if not brain.request_attack():
+		return
+
 	is_attacking = true
 	velocity = Vector2.ZERO
-
 	disparo_realizado = false
 
 	animated_sprite.play("attack")
@@ -161,24 +169,13 @@ func iniciar_ataque() -> void:
 # ==========================================
 
 func _on_attack_frame_changed() -> void:
-
 	if animated_sprite.animation != "attack":
 		return
 
 	if animated_sprite.frame == 1 and not disparo_realizado:
-
-		var punto: Marker2D
-
-		if disparar_izquierdo:
-			punto = punto_izquierdo
-		else:
-			punto = punto_derecho
-
+		var punto: Marker2D = punto_izquierdo if disparar_izquierdo else punto_derecho
 		disparar_proyectil(punto)
-
 		disparo_realizado = true
-
-		# Alterna el tentáculo para el siguiente ataque
 		disparar_izquierdo = not disparar_izquierdo
 
 
@@ -187,20 +184,15 @@ func _on_attack_frame_changed() -> void:
 # ==========================================
 
 func disparar_proyectil(punto: Marker2D) -> void:
-
 	if not is_instance_valid(player):
 		return
 
 	var proyectil = PROYECTIL_ESCENA.instantiate()
-
 	get_tree().current_scene.add_child(proyectil)
 
 	proyectil.global_position = punto.global_position
 	proyectil.start_position = proyectil.global_position
-
-	proyectil.direction = punto.global_position.direction_to(
-		player.global_position
-	)
+	proyectil.direction = punto.global_position.direction_to(player.global_position)
 
 
 # ==========================================
@@ -239,7 +231,6 @@ func _es_ataque_del_jugador(objeto: Node) -> bool:
 
 
 func take_damage(damage: int) -> void:
-
 	if is_dead or is_taking_damage:
 		return
 
@@ -251,6 +242,12 @@ func take_damage(damage: int) -> void:
 	if health <= 0:
 		morir()
 	else:
+		# Si lo interrumpen atacando, devuelve el turno para no bloquear a otros aliados
+		if is_attacking:
+			is_attacking = false
+			brain.finish_attack()
+			attack_cooldown.start()
+
 		is_taking_damage = true
 		velocity = Vector2.ZERO
 		animated_sprite.play("damage")
@@ -261,28 +258,27 @@ func take_damage(damage: int) -> void:
 # ==========================================
 
 func morir() -> void:
-
 	if is_dead:
 		return
 
 	is_dead = true
+
+	# Elimina al enemigo de la horda y libera su turno de ataque
+	brain.notify_dead()
+
 	is_attacking = false
 	is_taking_damage = false
 	player_in_range = false
-
 	velocity = Vector2.ZERO
 
 	attack_cooldown.stop()
-
 	attack_range.set_deferred("monitoring", false)
 	hurt_box.set_deferred("monitoring", false)
 
 	$CollisionShape2D.set_deferred("disabled", true)
 
 	if hurt_box.has_node("CollisionShape2D"):
-		hurt_box.get_node("CollisionShape2D").set_deferred(
-			"disabled", true
-		)
+		hurt_box.get_node("CollisionShape2D").set_deferred("disabled", true)
 
 	animated_sprite.play("die")
 
@@ -292,17 +288,15 @@ func morir() -> void:
 # ==========================================
 
 func _on_animation_finished() -> void:
-
 	if animated_sprite.animation == "attack":
-
 		is_attacking = false
+		# Devuelve el turno de ataque al coordinador de horda
+		brain.finish_attack()
 		attack_cooldown.start()
 
 	elif animated_sprite.animation == "damage":
-
 		is_taking_damage = false
 
 	elif animated_sprite.animation == "die":
-
 		enemy_died.emit(self, spawn_weight)
 		queue_free()
