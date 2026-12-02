@@ -8,7 +8,7 @@ extends Area2D
 signal ammo_collected(amount: int)
 
 ## Balas que recupera el jugador al recogerlo.
-@export var ammo_amount: int = 10
+@export var ammo_amount: int = 20
 ## Si es false, el cargador se queda en el suelo mientras el jugador tenga la munición llena.
 @export var collect_when_full: bool = false
 
