@@ -147,6 +147,10 @@ func render_dungeon(info: RefCounted) -> void:
 			for pos in room.obstacle_positions:
 				tilemap_layer.set_cell(pos, source_id, pillar_tile)
 
+	# --- CONFIGURAR REJILLA A* DE NAVEGACIÓN PARA LA IA DE HORDA ---
+	# Comparte el TileMapLayer y las celdas transitables (salas + pasillos) con HordeManager
+	HordeManager.get_instance(self).setup_navigation(tilemap_layer, all_floors)
+
 ## Localiza la sala de Spawn del jugador
 func _find_spawn_room(info: RefCounted) -> BSPRoom:
 	if info.rooms.is_empty():

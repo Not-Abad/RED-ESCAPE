@@ -4,7 +4,8 @@
 [ext_resource type="SpriteFrames" uid="uid://cxta5txubqqdi" path="res://modules/enemies/enemies_plantong/plankton_final.tres" id="2_cuwid"]
 
 [sub_resource type="CapsuleShape2D" id="CapsuleShape2D_0qre5"]
-height = 26.0
+radius = 6.0
+height = 18.0
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_0qre5"]
 radius = 33.0
