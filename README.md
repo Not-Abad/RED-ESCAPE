@@ -1,55 +1,78 @@
-# Proyecto Red Scape 2D
+# RED ESCAPE
 
-![Godot Engine](https://img.shields.io/badge/Godot_Engine-4.2+-478CBF?style=for-the-badge&logo=godotengine&logoColor=white)
-![Git Flow](https://img.shields.io/badge/Workflow-Git_Flow-2088FF?style=for-the-badge&logo=githubactions&logoColor=white)
-![Team](https://img.shields.io/badge/Equipo-5_Integrantes-FF6B6B?style=for-the-badge&logo=users&logoColor=white)
-![Project Board](https://img.shields.io/badge/Tablero-GitHub_Projects-2EA44F?style=for-the-badge&logo=github&logoColor=white)
+![Godot Engine](https://img.shields.io/badge/Godot_Engine-4.x-478CBF?style=for-the-badge&logo=godotengine&logoColor=white)
+![GDScript](https://img.shields.io/badge/GDScript-Native-355570?style=for-the-badge&logo=godotengine&logoColor=white)
+![Git](https://img.shields.io/badge/Git-Control_de_Versiones-F05032?style=for-the-badge&logo=git&logoColor=white)
+![GitHub](https://img.shields.io/badge/GitHub-Colaborativo-181717?style=for-the-badge&logo=github&logoColor=white)
+![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg?style=for-the-badge)
 
-> Videojuego 2D roguelike con generación procedural de mazmorras marcianas desarrollado en Godot Engine.
+**Red Escape** es un videojuego 2D estilo retro pixel art que protagoniza una astronauta rusa atrapada en el planeta Marte en una misión llena de descubrimientos inesperados.
 
----
-
-## Tablero de Control y Seguimiento
-
-El trabajo se gestiona de forma iterativa y atómica mediante **GitHub Projects**.
- **[Acceder al Tablero del Proyecto](https://github.com/users/Not-Abad/projects/1)**
+> *“Lo desconocido te observa”*
 
 ---
 
-## Arquitectura y Responsables de Módulo
+##  Características
 
-Para evitar conflictos de merge en Git (especialmente en archivos `.tscn` y `.tres`), cada integrante trabaja de forma aislada dentro de su carpeta asignada.
-
-![Estructura de Módulos](docs/assets/modules-diagram.png) *(Plano visual de aislamiento)*
-
-| Módulo | Carpeta | Responsable | Alcance Principal |
-| :--- | :--- | :--- | :--- |
-| **Personaje** | `res://modules/player/` | **nlovvecc & Not-Abad** | Movimiento, apuntado, armas, balas, entrada de gamepad. |
-| **Enemigos** | `res://modules/enemies/` | **Angie & Alan** | IA de persecución, animaciones (Plantong, EnemiesAlan), salud y eventos de muerte. |
-| **Mapa / Maze** | `res://modules/map/` | **Not-Abad** | Algoritmo procedural (12 salas), pasillos dinámicos y Spawner de oleadas (pesos 4 a 16). |
-| **Menú / UI** | `res://modules/ui/` | **ManuSan11** | Menú principal, menú de opciones (audio, brillo, rebind), menú de pausa y navegación por control. |
-| **Documentación** | `res://docs/` | **Not-Abad** | READMEs, diagramas GDD, manuales técnicos y mantenimiento de GitHub Actions. |
-
-> [!IMPORTANT]
-> **Regla de Aislamiento:** Está estrictamente prohibido editar archivos `.tscn` o `.gd` que pertenezcan al directorio de otro módulo sin previo acuerdo en una Issue.
+*  **Exploración del planeta Marte:** Recorre escenarios hostiles y desconocidos en la superficie y el subsuelo marciano.
+*  **Supervivencia en un entorno extraterrestre:** Gestiona tus movimientos y recursos para mantenerte con vida frente a las amenazas del planeta.
+*  **Recuperación de piezas para reparar la nave espacial:** Busca y recolecta componentes clave necesarios para lograr escapar de Marte.
+*  **Encuentros con formas de vida alienígenas:** Enfréntate a distintas criaturas nativas del entorno marciano.
+*  **Enemigos con inteligencia artificial:** Comportamientos dinámicos diseñados para reaccionar a la presencia del jugador.
+*  **Sistema de persecución y ataque de enemigos:** Mecánicas de detección, seguimiento y combate en tiempo real.
+*  **Animaciones de movimiento, ataque y daño:** Transiciones visuales en pixel art para las acciones del personaje y los enemigos.
+*  **Menús de inicio y configuración:** Interfaz completa con opciones de navegación, ajustes y control de partida.
+*  **Ambientación de ciencia ficción, misterio y suspenso:** Atmósfera inmersiva inspirada en la exploración espacial soviética.
 
 ---
 
-## Estructura del Repositorio
+##  Tecnologías Utilizadas
+
+* **Godot Engine:** Motor de desarrollo utilizado para la construcción de escenas, físicas 2D, colisiones y renderizado.
+* **GDScript:** Lenguaje de programación principal para implementar la lógica del juego, inteligencia artificial e interfaces.
+* **Git:** Sistema de control de versiones utilizado para gestionar el historial de cambios de manera segura.
+* **GitHub:** Plataforma utilizada para alojar el repositorio, coordinar ramas de desarrollo e integrar el trabajo del equipo.
+
+---
+
+##  Código
+
+Este repositorio contiene los archivos y recursos de desarrollo del videojuego **Red Escape**, incluyendo escenas, scripts, sistemas de juego, interfaces y elementos necesarios para su desarrollo e integración.
+
+El proyecto se desarrolla de manera colaborativa mediante **Git** y **GitHub**, utilizando ramas para organizar las contribuciones de sus desarrolladores.
+
+### Estructura General del Proyecto
 
 ```text
-res://
-├── assets/                  # Recurso globales (Audio, Tipografías, Sprites compartidos)
-├── modules/
-│   ├── player/              # Módulo del Jugador
-│   ├── enemies/             # Módulo de Enemigos (Plantong, EnemiesAlan, etc.)
-│   ├── map/                 # Módulo de Generación Procedural y Salas
-│   └── ui/                  # Módulo de Interfaz y Menús
-├── global/                  # Autoloads globales (SignalBus.gd, EventManager.gd)
-├── docs/                    # Documentación técnica e imágenes
-├── project.godot            # Configuración del proyecto Godot
-└── WORKFLOW.md              # Manual de Git, Ramas e Issues
+red-escape/
+├── assets/             # Recursos gráficos, sprites en pixel art, fuentes y elementos de UI
+├── modules/            # Módulos principales del videojuego (enemigos, generación de mapas, etc.)
+├── player_control/     # Lógica de control, movimiento y acciones de la protagonista
+├── scenes/             # Escenas principales, armas, proyectiles y niveles jugables
+├── project.godot       # Archivo de configuración principal de Godot Engine
+├── LICENSE             # Licencia de uso y distribución del proyecto (MIT)
+└── README.md           # Documentación principal del repositorio
 ```
+
+---
+
+##  Desarrolladores
+
+| Integrante | Usuario de GitHub |
+| :--- | :--- |
+| **Abad Romero Jesús** | [@Not-Abad](https://github.com/Not-Abad) |
+| **Cruz Chiu Natalia** | [@nlovvecc](https://github.com/nlovvecc) |
+| **Guzman Villa Angelica Maria** | [@angiee2110](https://github.com/angiee2110) |
+| **Rentería Sánchez Manuel** | [@ManuSan11](https://github.com/ManuSan11) |
+| **Villagrán García Alan Javier** | [@alanscg05-tech](https://github.com/alanscg05-tech) |
+
+---
+
+##  Propiedad Intelectual
+
+**Red Escape** y sus elementos originales forman parte del proyecto desarrollado por sus creadores.
+
+La distribución del proyecto y sus recursos está sujeta a los términos de uso y distribución establecidos por sus desarrolladores, bajo los lineamientos detallados en el archivo [LICENSE](./LICENSE).
 
 ---
 
