@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://do6twds34vjyq"
-path="res://.godot/imported/ship_piece_6.png-bb404674d9e7d7061bbfe647caa40ab1.ctex"
+uid="uid://bq2e7yfb2p58e"
+path="res://.godot/imported/arma_smg_40x16.png-337928e0940c2fb18b0f7a4d11a5f141.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://assets/piezas/ship_piece_6.png"
-dest_files=["res://.godot/imported/ship_piece_6.png-bb404674d9e7d7061bbfe647caa40ab1.ctex"]
+source_file="res://modules/player/weapons/weapon/arma_smg_40x16.png"
+dest_files=["res://.godot/imported/arma_smg_40x16.png-337928e0940c2fb18b0f7a4d11a5f141.ctex"]
 
 [params]
 

@@ -1,0 +1,6 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" uid="uid://dth0jrfa78ytn" path="res://modules/player/weapons/impact.gd" id="1_impact"]
+
+[node name="Impact" type="Node2D"]
+script = ExtResource("1_impact")

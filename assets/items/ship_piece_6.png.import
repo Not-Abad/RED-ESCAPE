@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://cpqn11vayrx1c"
-path="res://.godot/imported/ammo_magazine.png-394955e0a4951469f45c95b7fcf915a5.ctex"
+uid="uid://do6twds34vjyq"
+path="res://.godot/imported/ship_piece_6.png-7f6f089edeaa90bb0386a7d9c571e0b4.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://assets/piezas/ammo_magazine.png"
-dest_files=["res://.godot/imported/ammo_magazine.png-394955e0a4951469f45c95b7fcf915a5.ctex"]
+source_file="res://assets/items/ship_piece_6.png"
+dest_files=["res://.godot/imported/ship_piece_6.png-7f6f089edeaa90bb0386a7d9c571e0b4.ctex"]
 
 [params]
 

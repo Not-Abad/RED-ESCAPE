@@ -1,8 +1,8 @@
 [gd_scene format=3 uid="uid://duq40fca2uop8"]
 
 [ext_resource type="Texture2D" uid="uid://d2uw3nx5kyekf" path="res://assets/player/Atlas_Player.png" id="1_agfs1"]
-[ext_resource type="Script" uid="uid://dsnw1daj5mpxh" path="res://scenes/character.gd" id="1_rkhd4"]
-[ext_resource type="PackedScene" uid="uid://bghre1lgpfvxb" path="res://scenes/hud.tscn" id="3_lrhn5"]
+[ext_resource type="Script" uid="uid://dsnw1daj5mpxh" path="res://modules/player/character.gd" id="1_rkhd4"]
+[ext_resource type="PackedScene" uid="uid://bghre1lgpfvxb" path="res://modules/ui/hud.tscn" id="3_lrhn5"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_t5pao"]
 size = Vector2(14.178573, 19.047623)

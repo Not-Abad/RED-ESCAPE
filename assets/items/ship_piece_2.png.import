@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://ckmu55r11n6pr"
-path="res://.godot/imported/weapon.png.png-0fb7183ee5b2e935fca36dd2bbc20c89.ctex"
+uid="uid://c6wygy3mqko6k"
+path="res://.godot/imported/ship_piece_2.png-6547c4c3978f378c36ed8a3f82524461.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://scenes/weapon/weapon.png.png"
-dest_files=["res://.godot/imported/weapon.png.png-0fb7183ee5b2e935fca36dd2bbc20c89.ctex"]
+source_file="res://assets/items/ship_piece_2.png"
+dest_files=["res://.godot/imported/ship_piece_2.png-6547c4c3978f378c36ed8a3f82524461.ctex"]
 
 [params]
 

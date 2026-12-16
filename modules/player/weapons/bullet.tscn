@@ -1,6 +1,6 @@
 [gd_scene format=3 uid="uid://k5nkm8tyckcq"]
 
-[ext_resource type="Script" path="res://scenes/bullet.gd" id="1_bullet"]
+[ext_resource type="Script" path="res://modules/player/weapons/bullet.gd" id="1_bullet"]
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_bullet"]
 radius = 4.0

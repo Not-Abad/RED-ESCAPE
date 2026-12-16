@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://c3y2qb38fnvqk"
-path="res://.godot/imported/alien.png-aebe7b13c76e23e1821a816a164a3f66.ctex"
+uid="uid://coxlqfgfdbdrt"
+path="res://.godot/imported/ship_piece_3.png-807d589a268f2fcbca5fbd5cf977cf18.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://alien.png"
-dest_files=["res://.godot/imported/alien.png-aebe7b13c76e23e1821a816a164a3f66.ctex"]
+source_file="res://assets/items/ship_piece_3.png"
+dest_files=["res://.godot/imported/ship_piece_3.png-807d589a268f2fcbca5fbd5cf977cf18.ctex"]
 
 [params]
 

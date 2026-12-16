@@ -1,6 +1,6 @@
 [gd_scene format=3 uid="uid://bghre1lgpfvxb"]
 
-[ext_resource type="Script" uid="uid://bihddsnsr7lek" path="res://scenes/hud.gd" id="1_oo0fn"]
+[ext_resource type="Script" uid="uid://bihddsnsr7lek" path="res://modules/ui/hud.gd" id="1_oo0fn"]
 [ext_resource type="Texture2D" uid="uid://cofwysw2b7ktu" path="res://assets/ui/hud_panel.png" id="2_5ysmq"]
 
 [sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_fondo"]

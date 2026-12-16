@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://cgxg3pn6pqk7i"
-path="res://.godot/imported/plankton_final.png-9835a9d8862d1c5c71bc2e657eb68af6.ctex"
+uid="uid://dh4i3x5qu6j5d"
+path="res://.godot/imported/planktonAttackGrande.png-d5e39898a913a86d52ba078fbe40d8ea.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://modules/enemies/enemies_plantong/plankton_final.png"
-dest_files=["res://.godot/imported/plankton_final.png-9835a9d8862d1c5c71bc2e657eb68af6.ctex"]
+source_file="res://modules/enemies/enemies_plantong/assets/planktonAttackGrande.png"
+dest_files=["res://.godot/imported/planktonAttackGrande.png-d5e39898a913a86d52ba078fbe40d8ea.ctex"]
 
 [params]
 
@@ -37,4 +37,4 @@ process/normal_map_invert_y=false
 process/hdr_as_srgb=false
 process/hdr_clamp_exposure=false
 process/size_limit=0
-detect_3d/compress_to=0
+detect_3d/compress_to=1

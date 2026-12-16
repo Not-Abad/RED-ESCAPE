@@ -7,7 +7,7 @@ extends Node2D
 @export var bsp_generator: Node
 
 @export_group("Entidades")
-@export var player_scene: PackedScene = preload("res://scenes/character.tscn")
+@export var player_scene: PackedScene = preload("res://modules/player/character.tscn")
 @export var weapon_scene: PackedScene
 
 @export_group("Interfaz Fin de Partida")

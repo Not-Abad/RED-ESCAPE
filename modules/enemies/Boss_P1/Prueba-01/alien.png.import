@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://bmbi5165f7w3w"
-path="res://.godot/imported/ship_piece_4.png-fdadfd3d957e8f915e3de7cb41321ac6.ctex"
+uid="uid://c3y2qb38fnvqk"
+path="res://.godot/imported/alien.png-77c435d1cfd9b10619f26569c7880550.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://assets/piezas/ship_piece_4.png"
-dest_files=["res://.godot/imported/ship_piece_4.png-fdadfd3d957e8f915e3de7cb41321ac6.ctex"]
+source_file="res://modules/enemies/Boss_P1/Prueba-01/alien.png"
+dest_files=["res://.godot/imported/alien.png-77c435d1cfd9b10619f26569c7880550.ctex"]
 
 [params]
 

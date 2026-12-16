@@ -1,7 +1,7 @@
 [gd_scene format=3]
 
-[ext_resource type="Script" path="res://scenes/ammo_spawner.gd" id="1_script"]
-[ext_resource type="PackedScene" path="res://scenes/ammo_pickup.tscn" id="2_ammo"]
+[ext_resource type="Script" uid="uid://ch6yrauysar3o" path="res://modules/items/ammo_spawner.gd" id="1_script"]
+[ext_resource type="PackedScene" path="res://modules/items/ammo_pickup.tscn" id="2_ammo"]
 
 [node name="AmmoSpawner" type="Node2D"]
 script = ExtResource("1_script")

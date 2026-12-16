@@ -52,8 +52,8 @@ func _ready() -> void:
 	if not pickup_area.body_exited.is_connected(_on_area_2d_body_exited):
 		pickup_area.body_exited.connect(_on_area_2d_body_exited)
 
-	if escena_bala == null and ResourceLoader.exists("res://scenes/bullet.tscn"):
-		escena_bala = load("res://scenes/bullet.tscn")
+	if escena_bala == null and ResourceLoader.exists("res://modules/player/weapons/bullet.tscn"):
+		escena_bala = load("res://modules/player/weapons/bullet.tscn")
 
 func _on_area_2d_body_entered(body: Node2D) -> void:
 	if equipada:

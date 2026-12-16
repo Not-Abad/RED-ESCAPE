@@ -32,8 +32,8 @@ func _ready() -> void:
 
 	body_entered.connect(_on_body_entered)
 	get_tree().create_timer(vida_segundos).timeout.connect(queue_free)
-	if escena_impacto == null and ResourceLoader.exists("res://scenes/impact.tscn"):
-		escena_impacto = load("res://scenes/impact.tscn")
+	if escena_impacto == null and ResourceLoader.exists("res://modules/player/weapons/impact.tscn"):
+		escena_impacto = load("res://modules/player/weapons/impact.tscn")
 
 # Movimiento lineal: avanza siempre en línea recta en la misma dirección
 func _physics_process(delta: float) -> void:

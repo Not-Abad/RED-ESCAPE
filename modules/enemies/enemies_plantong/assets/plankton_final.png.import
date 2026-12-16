@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://coxlqfgfdbdrt"
-path="res://.godot/imported/ship_piece_3.png-54da62fc201a9e96e0ae29a32a2947a0.ctex"
+uid="uid://cgxg3pn6pqk7i"
+path="res://.godot/imported/plankton_final.png-521d7d45c5dc8c695cf21208df6b44e2.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://assets/piezas/ship_piece_3.png"
-dest_files=["res://.godot/imported/ship_piece_3.png-54da62fc201a9e96e0ae29a32a2947a0.ctex"]
+source_file="res://modules/enemies/enemies_plantong/assets/plankton_final.png"
+dest_files=["res://.godot/imported/plankton_final.png-521d7d45c5dc8c695cf21208df6b44e2.ctex"]
 
 [params]
 
@@ -37,4 +37,4 @@ process/normal_map_invert_y=false
 process/hdr_as_srgb=false
 process/hdr_clamp_exposure=false
 process/size_limit=0
-detect_3d/compress_to=1
+detect_3d/compress_to=0

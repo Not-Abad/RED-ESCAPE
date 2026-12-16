@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://c6wygy3mqko6k"
-path="res://.godot/imported/ship_piece_2.png-fda426debbd01f4b1a875656c1d62d44.ctex"
+uid="uid://dumgrid0n40c5"
+path="res://.godot/imported/planktonAttackfinal - copia.png-e49e309600c805a5c6ec72c7d8a98e9b.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://assets/piezas/ship_piece_2.png"
-dest_files=["res://.godot/imported/ship_piece_2.png-fda426debbd01f4b1a875656c1d62d44.ctex"]
+source_file="res://modules/enemies/enemies_plantong/assets/planktonAttackfinal - copia.png"
+dest_files=["res://.godot/imported/planktonAttackfinal - copia.png-e49e309600c805a5c6ec72c7d8a98e9b.ctex"]
 
 [params]
 
