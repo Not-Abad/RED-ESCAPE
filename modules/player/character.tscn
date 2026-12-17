@@ -760,6 +760,7 @@ _data = {
 }
 
 [node name="Character" type="CharacterBody2D" unique_id=1154602037]
+motion_mode = 1
 script = ExtResource("1_rkhd4")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1798004107]
@@ -773,6 +774,7 @@ position = Vector2(-1, 0)
 texture = ExtResource("1_agfs1")
 hframes = 4
 vframes = 4
+frame = 4
 region_enabled = true
 region_rect = Rect2(10, 23, 76, 104)
 
