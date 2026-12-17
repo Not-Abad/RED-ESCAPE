@@ -6,7 +6,6 @@ extends CharacterBody2D
 # ==========================================
 # CONFIGURACIÓN
 # ==========================================
-
 @export var speed: float = 100.0
 @export var health: int = 3 # 3 puntos de vida (3 balas para morir)
 
@@ -49,6 +48,7 @@ var disparo_realizado: bool = false
 
 @onready var punto_izquierdo: Marker2D = $PuntoDisparoIzquierdo
 @onready var punto_derecho: Marker2D = $PuntoDisparoDerecho
+@onready var hit_box: Area2D = $HitBox
 
 
 # ==========================================
@@ -280,6 +280,10 @@ func morir() -> void:
 	if hurt_box.has_node("CollisionShape2D"):
 		hurt_box.get_node("CollisionShape2D").set_deferred("disabled", true)
 
+	hit_box.set_deferred("monitoring", false)
+	if hit_box.has_node("CollisionShape2D"):
+		hit_box.get_node("CollisionShape2D").set_deferred("disabled", true)
+		
 	animated_sprite.play("die")
 
 
