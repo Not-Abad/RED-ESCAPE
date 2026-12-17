@@ -14,7 +14,7 @@ config/name="Game_Sistem"
 run/main_scene="uid://bst3wkq18tpw7"
 config/features=PackedStringArray("4.7", "GL Compatibility")
 boot_splash/bg_color=Color(0.14117648, 0.14117648, 0.14117648, 1)
-config/icon="res://icon.svg"
+config/icon="uid://bxg4004q7c8l6"
 
 [autoload]
 

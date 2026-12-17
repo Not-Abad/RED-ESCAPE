@@ -4,7 +4,7 @@ extends Area2D
 @export var max_distance: float = 800.0
 @export var dano: int = 10
 
-const SCRIPT_IMPACTO = preload("res://scenes/impact.gd")
+const SCRIPT_IMPACTO = preload("res://modules/player/weapons/impact.gd")
 
 var direction: Vector2 = Vector2.ZERO
 var start_position: Vector2
